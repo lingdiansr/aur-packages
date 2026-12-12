@@ -49,8 +49,9 @@ cmd = "scripts/check-usbeam-hosts-editor.sh | jq -r .pkgver"
 source = "cmd"
 cmd = "scripts/check-1panel-bin.sh | jq -r .pkgver"
 
-# 上游 tag 形如 v0.2.1alpha2,deb 文件名内是 0.2.1-alpha.2;pkgver 去掉连字符,
-# _debrel/_debname 由脚本一并给出,三者共同决定下载 URL
+# 上游 Release tag 是 v<版本串>(如 v0.3.0alpha1),Arch 包资产名内是
+# dsh-desktop-linux-<pkgver>-<pkgrel>-x86_64.pkg.tar.zst:脚本按 vercmp 选最新,
+# 输出 pkgver 与 _assetrel,二者拼出下载 URL
 [dsh-desktop-linux-bin]
 source = "cmd"
 cmd = "scripts/check-dsh-desktop-linux-bin.sh | jq -r .pkgver"

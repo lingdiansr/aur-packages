@@ -10,7 +10,7 @@ lingdiansr 维护的 AUR 包集合。单一 git 仓库统一管理全部包源�
 | [1panel-v2-bin](https://aur.archlinux.org/packages/1panel-v2-bin) | 1Panel v2 开源 Linux 服务器运维面板官方二进制 | 官方 CDN |
 | [usbeam-hosts-editor](https://aur.archlinux.org/packages/usbeam-hosts-editor) | 羽翼城制作的 UsbEAm Hosts Editor(`uhe` 启动) | dogfight360 博客(脚本解析) |
 | [jetbrains-lxgw-nerd-mono-ttf](https://aur.archlinux.org/packages/jetbrains-lxgw-nerd-mono-ttf) | JetBrains Mono + 霞鹜文楷合并 Nerd Font(2:1 CJK 比例) | GitHub tag |
-| [dsh-desktop-linux-bin](https://aur.archlinux.org/packages/dsh-desktop-linux-bin) | DeepSeek Harness 桌面端 Linux 预构建包 | GitHub Release deb 产物(脚本解析) |
+| [dsh-desktop-linux-bin](https://aur.archlinux.org/packages/dsh-desktop-linux-bin) | DeepSeek Harness 桌面端 Linux 预构建包 | GitHub Release Arch 包(脚本解析) |
 | [securelink](https://aur.archlinux.org/packages/securelink) | 网宿 SecureLink SDP/零信任客户端(Ubuntu GUI 版) | 手动更新(官网 WAF 无版本锚点) |
 | [libfprint-fpc-disum](https://aur.archlinux.org/packages/libfprint-fpc-disum) | libfprint with the FPC Disum 10a5:9201 fingerprint driver | GitHub tag |
 | [typora-community-plugin](https://aur.archlinux.org/packages/typora-community-plugin) | Typora 社区插件系统(插件市场/命令面板/多标签工作区) | GitHub tag |
