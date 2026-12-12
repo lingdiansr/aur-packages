@@ -14,6 +14,17 @@ on:
       - "!.github/**"
       - "!LICENSES/**"
   workflow_dispatch:
+    inputs:
+      # 诊断用:给定 before 与 ref 时按 push 事件的同一套 before..ref 逻辑计算待发布包。
+      # 两者留空 = 发布全部包(手动触发的默认行为)。
+      ref:
+        description: "诊断用:检出的提交(留空=触发本次运行的提交)"
+        required: false
+        type: string
+      before:
+        description: "诊断用:变更范围起点(留空=发布全部包)"
+        required: false
+        type: string
   workflow_call:
     inputs:
       packages:
@@ -52,8 +63,9 @@ jobs:
         id: packages
         shell: bash
         env:
-          BEFORE: ${{ github.event.before }}
-          MANUAL: ${{ github.event_name == 'workflow_dispatch' && inputs.packages == '' }}
+          BEFORE: ${{ inputs.before || github.event.before }}
+          HEAD_SHA: ${{ inputs.ref || github.sha }}
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' && inputs.packages == '' && inputs.before == '' }}
           CALLED: ${{ inputs.packages != '' }}
           CALLED_PACKAGES: ${{ inputs.packages }}
         run: |
@@ -92,20 +104,27 @@ jobs:
           elif [[ "$MANUAL" == true ]]; then
             select_all
           else
+            # 区分「解析失败」与「范围内确实没有包文件」:前者退回发布全部(漏发布才是问题,
+            # publish.sh 幂等,多发几个包没有代价),后者什么都不发。git 的 stderr 一律留在日志里,
+            # 以前用 2>/dev/null 吞掉,只能看到退化后的结果,查不出原因。
+            diff_error=""
             if [[ "$BEFORE" =~ ^0+$ ]]; then
               # 分支首次推送:整个 head 树都是新的
-              changed_files="$(git ls-tree -r --name-only "$GITHUB_SHA" 2>/dev/null || true)"
-            else
-              changed_files="$(git diff --name-only "$BEFORE" "$GITHUB_SHA" 2>/dev/null || true)"
+              changed_files="$(git ls-tree -r --name-only "$HEAD_SHA")" ||
+                diff_error="git ls-tree $HEAD_SHA 执行失败"
+            elif ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+              diff_error="本地没有提交 $BEFORE(浅历史或 force push)"
+            elif ! changed_files="$(git diff --name-only "$BEFORE" "$HEAD_SHA")"; then
+              diff_error="git diff $BEFORE $HEAD_SHA 执行失败"
             fi
 
-            if [[ -n "$changed_files" ]]; then
+            if [[ -n "$diff_error" ]]; then
+              echo "::warning::无法确定 $BEFORE..$HEAD_SHA 的变更范围($diff_error),改为发布全部包。"
+              select_all
+            elif [[ -n "$changed_files" ]]; then
               select_from_files <<< "$changed_files"
             else
-              # 对比失败(force push、浅历史、对象缺失)时退回发布全部:
-              # publish.sh 幂等,多发布几个包没有代价,漏发布才是问题
-              echo "无法确定 $BEFORE..$GITHUB_SHA 的变更范围,改为发布全部包。" >&2
-              select_all
+              echo "变更范围 $BEFORE..$HEAD_SHA 内没有包文件,无包可发布"
             fi
           fi
 
