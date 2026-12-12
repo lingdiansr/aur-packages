@@ -89,6 +89,11 @@ jobs:
             done
           }
 
+          # 容器任务由 root 拉取仓库,actions/checkout 只把 safe.directory 写进它自己的临时
+          # git 配置;本步骤的 HOME 里没有这一条,git 会以 "dubious ownership" 拒绝访问仓库 ——
+          # 此前每次范围解析都因此失败,退化成发布全部包。逐条 -c 传进去,不改全局配置。
+          git_trusted() { git -c "safe.directory=$PWD" "$@"; }
+
           declare -A selected=()
           changed_files=""
 
@@ -108,17 +113,17 @@ jobs:
             # publish.sh 幂等,多发几个包没有代价),后者什么都不发。git 的 stderr 一律留在日志里,
             # 以前用 2>/dev/null 吞掉,只能看到退化后的结果,查不出原因。
             diff_error=""
-            if ! repo_root="$(git rev-parse --show-toplevel 2>&1)"; then
+            if ! repo_root="$(git_trusted rev-parse --show-toplevel 2>&1)"; then
               diff_error="当前目录不是 git 仓库: $repo_root"
             elif [[ "$BEFORE" =~ ^0+$ ]]; then
               # 分支首次推送:整个 head 树都是新的
-              if ! changed_files="$(git ls-tree -r --name-only "$HEAD_SHA" 2>&1)"; then
+              if ! changed_files="$(git_trusted ls-tree -r --name-only "$HEAD_SHA" 2>&1)"; then
                 diff_error="git ls-tree $HEAD_SHA 失败: $changed_files"
                 changed_files=""
               fi
-            elif ! probe="$(git cat-file -e "$BEFORE^{commit}" 2>&1)"; then
+            elif ! probe="$(git_trusted cat-file -e "$BEFORE^{commit}" 2>&1)"; then
               diff_error="取不到提交 $BEFORE: ${probe:-无输出}"
-            elif ! changed_files="$(git diff --name-only "$BEFORE" "$HEAD_SHA" 2>&1)"; then
+            elif ! changed_files="$(git_trusted diff --name-only "$BEFORE" "$HEAD_SHA" 2>&1)"; then
               diff_error="git diff $BEFORE $HEAD_SHA 失败: $changed_files"
               changed_files=""
             else
