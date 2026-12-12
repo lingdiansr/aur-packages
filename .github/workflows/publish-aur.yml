@@ -108,14 +108,21 @@ jobs:
             # publish.sh 幂等,多发几个包没有代价),后者什么都不发。git 的 stderr 一律留在日志里,
             # 以前用 2>/dev/null 吞掉,只能看到退化后的结果,查不出原因。
             diff_error=""
-            if [[ "$BEFORE" =~ ^0+$ ]]; then
+            if ! repo_root="$(git rev-parse --show-toplevel 2>&1)"; then
+              diff_error="当前目录不是 git 仓库: $repo_root"
+            elif [[ "$BEFORE" =~ ^0+$ ]]; then
               # 分支首次推送:整个 head 树都是新的
-              changed_files="$(git ls-tree -r --name-only "$HEAD_SHA")" ||
-                diff_error="git ls-tree $HEAD_SHA 执行失败"
-            elif ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
-              diff_error="本地没有提交 $BEFORE(浅历史或 force push)"
-            elif ! changed_files="$(git diff --name-only "$BEFORE" "$HEAD_SHA")"; then
-              diff_error="git diff $BEFORE $HEAD_SHA 执行失败"
+              if ! changed_files="$(git ls-tree -r --name-only "$HEAD_SHA" 2>&1)"; then
+                diff_error="git ls-tree $HEAD_SHA 失败: $changed_files"
+                changed_files=""
+              fi
+            elif ! probe="$(git cat-file -e "$BEFORE^{commit}" 2>&1)"; then
+              diff_error="取不到提交 $BEFORE: ${probe:-无输出}"
+            elif ! changed_files="$(git diff --name-only "$BEFORE" "$HEAD_SHA" 2>&1)"; then
+              diff_error="git diff $BEFORE $HEAD_SHA 失败: $changed_files"
+              changed_files=""
+            else
+              echo "变更范围 $BEFORE..$HEAD_SHA($repo_root)内命中 $(wc -l <<<"$changed_files") 个文件"
             fi
 
             if [[ -n "$diff_error" ]]; then
