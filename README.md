@@ -36,7 +36,7 @@ lingdiansr 维护的 AUR 包集合。单一 git 仓库统一管理全部包源�
 
 ## 自动化更新流程
 
-[check-updates.yml](.github/workflows/check-updates.yml) 每日 UTC 08:00 运行(也可手动触发),分四阶段:
+[check-updates.yml](.github/workflows/check-updates.yml) 每日北京时间 08:00(UTC 00:00) 运行(也可手动触发),分四阶段:
 
 1. **check** — `nvchecker` 对比 `old.json` 检测上游新版本。GitHub tag 源直接走 API;需要额外解析的源(Release asset 名、博客页面、CDN)由 `scripts/check-<pkg>.sh` 给出。
 2. **update**(按包并行 matrix)— `update-version.sh` 修改 PKGBUILD(含派生变量)、重置 `pkgrel`、重算 sha256sum、重生成 .SRCINFO;随后 `makepkg` 构建验证。artifact 只含包脚本(构建产物已清理,用户本地自行构建)。
