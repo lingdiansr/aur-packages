@@ -148,7 +148,7 @@ if [[ -z "$version" ]]; then
   version="$(grep -m1 '^pkgver=' PKGBUILD | cut -d= -f2)"
 fi
 git add -A
-git commit -m "更新 $pkg 到 $version"
+git commit -m "Update $pkg to $version"
 git push
 
 echo "$pkg 已发布到 AUR (version $version)"

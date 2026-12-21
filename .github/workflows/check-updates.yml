@@ -182,8 +182,8 @@ jobs:
           if git diff --cached --quiet; then
             echo "无变更,跳过提交"
           else
-            # 提交信息写成「更新 <包名> 到 <版本号>」:直接看出改了哪些包、各自到哪一版
-            msg="$(jq -r '[.include[] | "更新 \(.pkg) 到 \(.version)"] | join(", ")' <<< "$MATRIX")"
+            # Commit message in English: "Update <pkg> to <version>", listing every updated package
+            msg="$(jq -r '[.include[] | "Update \(.pkg) to \(.version)"] | join(", ")' <<< "$MATRIX")"
             git commit -m "$msg"
             git push
           fi
@@ -252,7 +252,7 @@ jobs:
             echo "无变更,跳过"
             echo "BRANCH=" >> "$GITHUB_ENV"
           else
-            msg="$(jq -r '[.include[] | "更新 \(.pkg) 到 \(.version)"] | join(", ")' <<< "$MATRIX")"
+            msg="$(jq -r '[.include[] | "Update \(.pkg) to \(.version)"] | join(", ")' <<< "$MATRIX")"
             git commit -m "$msg"
             git push origin "$branch"
             echo "BRANCH=$branch" >> "$GITHUB_ENV"
@@ -267,5 +267,5 @@ jobs:
           gh pr create \
             --base main \
             --head "$BRANCH" \
-            --title "$(jq -r '[.include[] | "更新 \(.pkg) 到 \(.version)"] | join(", ")' <<< "$MATRIX")" \
-            --body "检测到以下包有新版本:${body:+$'\n\n'$body}"
+            --title "$(jq -r '[.include[] | "Update \(.pkg) to \(.version)"] | join(", ")' <<< "$MATRIX")" \
+            --body "New upstream versions detected:${body:+$'\n\n'$body}"
