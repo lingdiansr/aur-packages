@@ -66,3 +66,11 @@ cmd = "scripts/check-libfprint-fpc-disum.sh | jq -r .pkgver"
 [srun-portal-bin]
 source = "cmd"
 cmd = "scripts/check-srun-portal-bin.sh | jq -r .pkgver"
+
+# 上游 Release tag 为 v<semver>,资产 server.zip 只含 server/;系统依赖版直接
+# 用 tag 作为版本,PKGBUILD 按 v$pkgver 拼下载 URL
+[zotero-pdf2zh-system]
+source = "github"
+github = "guaguastandup/zotero-pdf2zh"
+use_max_tag = true
+prefix = "v"

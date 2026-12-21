@@ -24,6 +24,9 @@
     },
     "srun-portal-bin": {
       "version": "0.2.0"
+    },
+    "zotero-pdf2zh-system": {
+      "version": "4.3.5"
     }
   }
 }

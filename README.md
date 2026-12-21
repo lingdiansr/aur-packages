@@ -15,6 +15,7 @@ lingdiansr 维护的 AUR 包集合。单一 git 仓库统一管理全部包源�
 | [libfprint-fpc-disum](https://aur.archlinux.org/packages/libfprint-fpc-disum) | libfprint with the FPC Disum 10a5:9201 fingerprint driver | GitHub tag |
 | [typora-community-plugin](https://aur.archlinux.org/packages/typora-community-plugin) | Typora 社区插件系统(插件市场/命令面板/多标签工作区) | GitHub tag |
 | [srun-portal-bin](https://aur.archlinux.org/packages/srun-portal-bin) | 深澜 Srun 门户认证与断线重连客户端预构建包 | GitHub tag |
+| [zotero-pdf2zh-system](https://aur.archlinux.org/packages/zotero-pdf2zh-system) | Zotero PDF2zh 插件本地翻译服务端(Release server.zip + 系统 Python 依赖) | GitHub tag |
 
 ## 目录结构
 
