@@ -90,8 +90,11 @@ jobs:
         env:
           PKG: ${{ matrix.pkg }}
           VERSION: ${{ matrix.version }}
+          # check-<pkg>.sh 要访问 GitHub API,匿名请求会撞速率限制返回 403(2026-12-24
+          # dsh-desktop-linux-bin 更新失败即此原因);su -w 只传列出的变量,必须同时列入。
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          su -w PKG,VERSION builder -c 'scripts/update-version.sh "$PKG" "$VERSION"'
+          su -w PKG,VERSION,GITHUB_TOKEN builder -c 'scripts/update-version.sh "$PKG" "$VERSION"'
       - name: 构建验证
         env:
           PKG: ${{ matrix.pkg }}
