@@ -38,7 +38,8 @@ jobs:
       pr_mode: ${{ inputs.pr_mode == true || (github.event_name == 'schedule' && vars.PR_MODE == 'true') }}
     steps:
       - name: 安装工具
-        run: pacman -Syu --noconfirm --needed nvchecker jq
+        # git: check-*.sh 的 GitHub tag 源(libfprint-fpc-disum / srun-portal-bin)用 git ls-remote
+        run: pacman -Syu --noconfirm --needed nvchecker jq git
       - name: Checkout
         uses: actions/checkout@v5
       - name: 运行 nvchecker 检查上游
