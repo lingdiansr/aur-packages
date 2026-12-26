@@ -75,8 +75,8 @@ github = "guaguastandup/zotero-pdf2zh"
 use_max_tag = true
 prefix = "v"
 
-# 上游 tag 形如 v0.3.5,PKGBUILD 取 tag 源码归档
-[ipclue]
+# 上游 tag 形如 v0.3.5,Release 资产 ipclue-<pkgver>-<pkgrel>-x86_64.pkg.tar.zst
+[ipclue-bin]
 source = "github"
 github = "lingdiansr/ipclue"
 use_max_tag = true
