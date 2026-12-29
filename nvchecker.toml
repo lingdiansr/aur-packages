@@ -49,7 +49,7 @@ cmd = "scripts/check-usbeam-hosts-editor.sh | jq -r .pkgver"
 source = "cmd"
 cmd = "scripts/check-1panel-bin.sh | jq -r .pkgver"
 
-# 上游 Release tag 是 v<版本串>(如 v0.3.0alpha1),Arch 包资产名内是
+# 该 fork 的 Release tag 是 v<版本串>(如 v0.3.0alpha1),Arch 包资产名内是
 # dsh-desktop-linux-<pkgver>-<pkgrel>-x86_64.pkg.tar.zst:脚本按 vercmp 选最新,
 # 输出 pkgver 与 _assetrel,二者拼出下载 URL
 [dsh-desktop-linux-bin]

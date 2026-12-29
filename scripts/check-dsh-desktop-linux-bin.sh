@@ -2,12 +2,12 @@
 # 检查 ffyfox/dsh-desktop-linux 最新的 Linux x86_64 Arch 包产物。
 # 输出 JSON:{"pkgver": "0.3.0alpha1", "_assetrel": 1}
 #
-# 该 fork 把上游 deepseek-ai/deepseek-harness 的桌面端移植到 Linux 后打补丁构建,
-# 每个 Release 同时提供 deb/AppImage/rpm 与 Arch 包
+# 该 fork 在上游 deepseek-ai/deepseek-harness 桌面端(官方自 0.3.0 起只提供 x64 AppImage)的
+# 基础上打补丁构建 Linux 版,每个 Release 同时提供 deb/AppImage/rpm 与 Arch 包
 # (dsh-desktop-linux-<pkgver>-<pkgrel>-<arch>.pkg.tar.zst);本包只封装 x86_64 的 Arch 包
 # (PKGBUILD 顶部有理由),其余产物忽略。
 #
-# pkgver 逐字取资产文件名里的版本串(与上游 PKGBUILD 的 pkgver 一致),_assetrel 取它后面的
+# pkgver 逐字取资产文件名里的版本串(与该 fork PKGBUILD 的 pkgver 一致),_assetrel 取它后面的
 # pkgrel —— 本包自己的 pkgrel 固定 1,资产 URL 里的那个必须单独跟。
 #
 # 约定:Release tag 必须是 v<版本串>,因为 PKGBUILD 的下载 URL 按 v$pkgver 拼。对不上就报错,
@@ -17,7 +17,7 @@
 # 的 vercmp 语义取最大值,而不是取 API 返回的第一项;版本串的拼法(0.3.0alpha1 与
 # 0.3.0alpha.1 谁大)也交给 vercmp,与 pacman 自己的判断保持一致。
 #
-# 局限:上游用同一个 pkgver 重建(只改 pkgrel)时 pkgver 不变,nvchecker 不会报更新,
+# 局限:该 fork 用同一个 pkgver 重建(只改 pkgrel)时 pkgver 不变,nvchecker 不会报更新,
 # 此时需要手工更新 PKGBUILD 的 _assetrel 并重算校验和。
 set -euo pipefail
 
