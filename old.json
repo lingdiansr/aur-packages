@@ -17,7 +17,7 @@
       "version": "2.10.123"
     },
     "dsh-desktop-linux-bin": {
-      "version": "0.4.0rc1"
+      "version": "0.4.1alpha1"
     },
     "libfprint-fpc-disum": {
       "version": "1.94.100_fpc1"
@@ -26,7 +26,7 @@
       "version": "0.3.0"
     },
     "zotero-pdf2zh-system": {
-      "version": "4.4.1"
+      "version": "4.4.2"
     },
     "ipclue-bin": {
       "version": "0.3.5"
